@@ -53,10 +53,35 @@
 
 \*`admin_id` is a foreign key belonging to the `Users` table
 
-## Conversations 
+## Subscription 
+
+* (join table describing polymorphic association between users and channels)
+
 |Column Name | Data Type | Details |
 |-------|-------|-------|
 |`id`|integer| not null, primary key|
+|`user_id`|integer|not null, indexed|
+|`channel_id`|integer|not null, indexed| 
+|`created_at` | datetime | not null|
+|`updated_at` | datetime | not null|
+
+## Conversations (Group DMs) 
+
+|Column Name | Data Type | Details |
+|-------|-------|-------|
+|`id`|integer| not null, primary key|
+|`created_at` | datetime | not null|
+|`updated_at` | datetime | not null|
+
+## Membership
+
+* (join table describing polymorphic association between users and conversations(group DMs))
+
+|Column Name | Data Type | Details |
+|-------|-------|-------|
+|`id`|integer| not null, primary key|
+|`user_id`|integer|not null, indexed|
+|`conversation_id`|integer|not null, indexed| 
 |`created_at` | datetime | not null|
 |`updated_at` | datetime | not null|
 
