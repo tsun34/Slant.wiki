@@ -17,6 +17,8 @@
 
 \* status: {0: offline, 1: online, 2: away, 3: invisible}
 
+* `user` has_many `message`, has_many `channel` through `subscription`, has_many `conversation` through `membership`, has_many `adminship`
+
 ## Messages
 
 |Column Name | Data Type | Details |
@@ -39,6 +41,8 @@
 
 \**** `parent_id` refers to the primary key of its parent message if this message is a part of a thread
 
+* `message` belongs_to `user`
+
 ## Channels 
 
 |Column Name | Data Type | Details |
@@ -52,6 +56,9 @@
 |`updated_at` | datetime | not null|
 
 \*`admin_id` is a foreign key belonging to the `Users` table
+
+* `channel` has_many `subscriber` through `subscription`
+* `channel` belongs_to `admin`
 
 ## Subscription 
 
@@ -72,6 +79,8 @@
 |`id`|integer| not null, primary key|
 |`created_at` | datetime | not null|
 |`updated_at` | datetime | not null|
+
+* `conversation` has_many `member` through `membership`
 
 ## Membership
 
