@@ -14,7 +14,7 @@ The following routes, defined in `App`, describe components rendering on the pag
   * `SessionForm`
 ### When logged in
 * `/client/:channel_id`
-  *`SearchBar` (top)
+  * `SearchBar` (top)
   * `NavBar` (main-left)
   * `ChatSpace` (main-center and main-right) The general channel is shown as default when user first logs in  
   * `InformationPanel` (hidden, when open: main-right)
