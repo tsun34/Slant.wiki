@@ -66,7 +66,7 @@
 |`updated_at` | datetime | not null|
 
 
-## Subscription 
+## Membership 
 
 * (join table between messages and conversations/DMs)
 
