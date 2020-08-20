@@ -17,7 +17,7 @@
 
 \* status: {0: offline, 1: online, 2: away, 3: invisible}
 
-* `user` has_many `message`, has_many `direct_message` through `membership`, has_many `conversation` through `subscription`, has_many `adminship`
+* `user` has_many `message`, has_many `conversation` through `subscription`, has_many `adminship`
 
 ## Messages
 
@@ -35,7 +35,7 @@
 
 \** `parent_id` refers to the primary key of its parent message if this message is a part of a thread
 
-* `message` belongs_to `user`
+* `message` belongs_to `user`, `message` belongs_to `conversation`
 
 ## Conversation (Channel or Group)
 
@@ -52,32 +52,21 @@
 
 \*`admin_id` is a foreign key belonging to the `Users` table
 
-\** `conversation_type` can be either `channel` or `group`. Different UI will be displayed base on the type.
+\** `conversation_type` can be one of `DM`, `channel` and `group`. Different UI will be displayed base on the type.
 
 * `conversation` has_many `subscriber` through `subscription`
 * `conversation` belongs_to `admin`
 
-## Direct_Message (DMs) 
+## Subscription 
+
+* (join table between users and conversations)
 
 |Column Name | Data Type | Details |
 |-------|-------|-------|
 |`id`|integer| not null, primary key|
+|`user_id`|integer|not null, indexed|
+|`conversation_id`|integer|not null, indexed| 
 |`created_at` | datetime | not null|
 |`updated_at` | datetime | not null|
 
-
-## Membership 
-
-* (join table between messages and conversations/DMs)
-
-|Column Name | Data Type | Details |
-|-------|-------|-------|
-|`id`|integer| not null, primary key|
-|`message_id`|integer|not null, indexed|
-|`receiver_type`|string|not null|
-|`receiver_id`|integer|not null, indexed| 
-|`created_at` | datetime | not null|
-|`updated_at` | datetime | not null|
-
-\* `receiver_type` can be either `conversation` or `direct_message`
-\** `receiver_id`, a foreign key, is either `conversation_id` or `direct_message_id` depending on the `receiver_type`.
+ *`user_id` and `conversation_id` are foreign keys
