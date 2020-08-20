@@ -1,4 +1,4 @@
-## Users
+## `Users`
 
 |Column Name | Data Type | Details |
 |-------|-------|-------|
@@ -19,7 +19,7 @@
 
 * `user` has_many `message`, has_many `conversation` through `subscription`, has_many `adminship`
 
-## Messages
+## `Messages`
 
 |Column Name | Data Type | Details |
 |-------|-------|-------|
@@ -37,7 +37,7 @@
 
 * `message` belongs_to `user`, `message` belongs_to `conversation`
 
-## Conversation (Channel or Group)
+## `Conversation` (Channel or Group)
 
 |Column Name | Data Type | Details |
 |-------|-------|-------|
@@ -57,7 +57,7 @@
 * `conversation` has_many `subscriber` through `subscription`
 * `conversation` belongs_to `admin`
 
-## Subscription 
+## `Subscription` 
 
 * (join table between users and conversations)
 
