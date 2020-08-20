@@ -2,7 +2,7 @@ Welcome to the Slant wiki!
 
 Slant (Searchable Log of All Niche Topics) is a Slack clone app that allows users to chat with each other via direct messages and channels. Look around and see how the app works! 
  
-[Slant Live](https://github.com/tsun34/Slant/wiki/Home)
+[Slant Live](http://slant-slack.herokuapp.com/)
 
 * [MVP Checklist](https://github.com/tsun34/SlackClone/wiki/MVP-Checklist)
 * [Database Schema](https://github.com/tsun34/SlackClone/wiki/Database-Schema)
