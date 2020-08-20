@@ -26,6 +26,7 @@
 |`id`|integer| not null, primary key|
 |`body`| text | not null |
 |`author_id`| integer |not null, foreign key*|
+|`conversation_id`|integer|not null, foreign key|
 |`parent_id`**|integer|allow null|
 |`timestamp`| datetime |not null|
 |`created_at` | datetime | not null|
