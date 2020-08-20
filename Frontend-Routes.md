@@ -13,7 +13,7 @@ The following routes, defined in `App`, describe components rendering on the pag
 * `/signup`
   * `SessionForm`
 ### When logged in
-* `/client/:channelId`
+* `/client/:channelName`
   * `SearchBar` (top)
   * `NavBar` (main-left)
   * `ChatSpace` (main-center and main-right) The general channel is shown as default when user first logs in  
